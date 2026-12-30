@@ -34,6 +34,24 @@
   - **Bot 团队 → 导入场景**：导入同一份模板即可选择「**创建专属隔离工作空间并启动（推荐）**」或「**在当前空间直接运行**」。
 - **机器可读索引**：[`catalog.json`](./catalog.json)（含全部 YAML / MD / JSON 文件的 SHA-256 校验值）。
 
+### 一键导入提示词（DSH / AI App）
+
+```text
+请从官方模板仓库 https://github.com/shipyard-kit/dsh-workspace-templates 拉取工作空间模板清单：
+https://raw.githubusercontent.com/shipyard-kit/dsh-workspace-templates/main/catalog.json
+
+请按以下要求帮我完成 DSH / XWorkmate 工作空间模板导入：
+1. 列出全部 12 套模板的 id、格式路径（yaml / md / json）及所需插件与 Skills 依赖。
+2. 优先导入我指定的场景（默认推荐：`sre-closed-loop`、`multi-repo-pr-review`、`multi-platform-release-loop`；若我说「全部」，则导入全部 12 套），直接读取对应 `.scenario.yaml`（或 `.scenario.md` / `.scenario.json`）：
+   https://raw.githubusercontent.com/shipyard-kit/dsh-workspace-templates/main/templates/<id>/<id>.scenario.yaml
+3. 在当前 XWorkmate / DSH 发行版中，通过工作空间「导入模板 JSON/YAML/MD」或 `POST /dsh-isolated-workspaces/spaces/import-template`（实例化用 `POST /dsh-isolated-workspaces/templates/instantiate`）导入并校验模板。
+4. 安全约束：
+   - 严禁写入任何明文 API Key、Token 或本机绝对路径（凭据仅保留 `vault://` 键名引用）。
+   - `hasHumanGate: true` 的场景必须保持 `isolationMode: "isolated"` 与 `credentialsPolicy: "layered-ro"`。
+   - 若提示缺少插件或 Skill（如 `@nanmicoder/dsh-agent-teams`、`dsh-connector-owl`），先列出缺失项清单并等待我确认安装，不要自动越权改动宿主配置。
+5. 导入完成后回报：已导入模板数、各模板 `id`、安全策略检查结果与下一步一键启动指令。
+```
+
 ## 安全与合规
 
 - **零明文密钥**：模板内仅包含插件名、Skill ID 及可选的 `vault://` 逻辑引用，严禁任何 API Key、Token、Cookie 或本机绝对路径（`/Users/...`、`/home/...`）。
