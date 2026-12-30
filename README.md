@@ -34,6 +34,24 @@ Each template binds two orthogonal layers in one portable, zero-secret specifica
   - **Bot Teams → Import Scenario**: import the same file to launch in one click via **Create Isolated Workspace & Start (Recommended)** or run directly in the current workspace.
 - **Machine-Readable Index**: [`catalog.json`](./catalog.json) (includes SHA-256 checksums for every YAML/MD/JSON artifact).
 
+### One-Click Import Prompt (DSH / AI App)
+
+```text
+Fetch the official XWorkmate / DeepSeek Harness (DSH 0.4.0-rc.1) workspace template catalog from:
+https://raw.githubusercontent.com/shipyard-kit/dsh-workspace-templates/main/catalog.json
+(Repo: https://github.com/shipyard-kit/dsh-workspace-templates)
+
+1. List all 12 curated templates with their `id`, available formats (`yaml` / `md` / `json`), and required plugins/skills.
+2. Fetch and import the templates I pick (default: `sre-closed-loop`, `multi-repo-pr-review`, `multi-platform-release-loop`; or all 12 if I say "all") using:
+   https://raw.githubusercontent.com/shipyard-kit/dsh-workspace-templates/main/templates/<id>/<id>.scenario.yaml
+3. Import via XWorkmate's Workspace "Import Template (JSON/YAML/MD)" UI or `POST /dsh-isolated-workspaces/spaces/import-template` (and instantiate with `POST /dsh-isolated-workspaces/templates/instantiate`).
+4. Safety rules:
+   - Never inject plaintext API keys, tokens, or host absolute paths (`vault://` references only).
+   - Keep `isolationMode: "isolated"` and `credentialsPolicy: "layered-ro"` for all `hasHumanGate: true` templates.
+   - Report any missing plugins/skills and wait for confirmation before installing anything.
+5. Return a summary table of imported template IDs, policy checks, and the command to launch each team.
+```
+
 ## Security & Compliance
 
 - **Zero Plaintext Secrets**: templates contain only plugin names, skill IDs, and optional `vault://` logical references — never API keys, tokens, cookies, or local absolute paths.
