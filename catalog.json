@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "distro": "XWorkmate v1.2.7",
+  "dshVersion": "0.4.0-rc.1",
+  "license": "Apache-2.0",
+  "compliance": [
+    "No-Anthropic",
+    "Zero-Plaintext-Secrets"
+  ],
+  "homepage": "https://xworktech.com/products/xworkmate/",
+  "repository": "https://github.com/shipyard-kit/dsh-workspace-templates",
+  "generatedAt": "2026-12-30T02:59:19.037Z",
+  "count": 12,
+  "templates": [
+    {
+      "id": "chaos-mesh-resilience-drill",
+      "name": "chaos-mesh-resilience-drill",
+      "category": "sre",
+      "badgeZh": "混沌演练",
+      "badgeEn": "Chaos Mesh",
+      "titleZh": "Chaos Mesh 混沌工程与韧性自愈闭环",
+      "titleEn": "Chaos Mesh Resilience & Fault Injection Loop",
+      "summaryZh": "基于 Chaos Mesh 2.8.10（helm + kubectl CRD，弃用已移除的 chaosctl）、k6 压力测试与 macOS OrbStack docker runtime 的 4-Bot 混沌演练闭环：以 chaos-lab / mode: one / 45s TTL 最小爆炸半径叠加 k6 阶梯负载模拟边缘代理 NetworkChaos 与 AI Workspace StressChaos (OOMKilled 137)，联动观测云 Owl/DataKit 验收并留存 GitOps 人工闸门。",
+      "summaryEn": "4-bot resilience & load-testing loop powered by Chaos Mesh 2.8.10 (helm + kubectl CRDs; chaosctl removed in 2.8.0), k6 load testing, and macOS OrbStack docker runtime: combine step-load k6 probes with minimum-blast-radius NetworkChaos and StressChaos (OOMKilled 137) in chaos-lab (mode: one, 45s TTL), verify via Guance Owl/DataKit, and gate GitOps changes on human approval.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connector-owl",
+        "@ai-workspace-lab/dsh-connector-otel-prom",
+        "@ai-workspace-lab/dsh-connectors",
+        "dsh-deja",
+        "dsh-mobile-plugin",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "observability-slo-and-alerting",
+        "incident-response-and-change-management",
+        "owl-diagnostics",
+        "gitops-canonical-resource-delivery",
+        "multi-environment-delivery-and-release",
+        "harness-workflow"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/chaos-mesh-resilience-drill/chaos-mesh-resilience-drill.scenario.yaml",
+        "md": "templates/chaos-mesh-resilience-drill/chaos-mesh-resilience-drill.scenario.md",
+        "json": "templates/chaos-mesh-resilience-drill/chaos-mesh-resilience-drill.scenario.json"
+      },
+      "sha256": {
+        "yaml": "cece05ce6715bd99d6bcf7a75bb5a9526526dc93da8b2a7008c5e8194e0d939b",
+        "md": "3b2dd05a8e485fe2f66ed413349d220e6a8cbc4cd979fa3d994fa15e26f519a0",
+        "json": "4dca6a7b9f41aa87a15ec1908c6c721c2b565ef55e8637d9d9a114fc94708833"
+      }
+    },
+    {
+      "id": "daily-briefing-cron",
+      "name": "daily-briefing-cron",
+      "category": "automation",
+      "badgeZh": "定时巡检",
+      "badgeEn": "Daily Cron",
+      "titleZh": "每日值守巡检 & 晨报生成",
+      "titleEn": "Daily Ops Inspection & Briefing",
+      "summaryZh": "按定时任务巡检核心服务错误率、P99 延迟、昨夜发布变更与遗留待办，自动输出结构化晨报。",
+      "summaryEn": "Inspect error rates, P99 latency, overnight deployments, and open tasks on schedule, then compile a crisp morning briefing.",
+      "hasHumanGate": false,
+      "isolationMode": "standard",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connector-owl",
+        "@ai-workspace-lab/dsh-connector-otel-prom",
+        "dsh-deja",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "owl-diagnostics",
+        "observability-slo-and-alerting",
+        "automation"
+      ],
+      "rolesCount": 3,
+      "files": {
+        "yaml": "templates/daily-briefing-cron/daily-briefing-cron.scenario.yaml",
+        "md": "templates/daily-briefing-cron/daily-briefing-cron.scenario.md",
+        "json": "templates/daily-briefing-cron/daily-briefing-cron.scenario.json"
+      },
+      "sha256": {
+        "yaml": "f00dfbe171ecfbdc7d2bd1f6899ecdd121bc2a4af7995f617a4865c34eae315f",
+        "md": "1ecfc96f6151cbc3df25d0719356ec16e2592ac843e6f954fe265f58778832f8",
+        "json": "6ee05b62fbc24cd7cb8b88a97946200332f8c44a85233b3e7acdef878904234a"
+      }
+    },
+    {
+      "id": "data-reconciliation-clean",
+      "name": "data-reconciliation-clean",
+      "category": "data",
+      "badgeZh": "数据对账",
+      "badgeEn": "Data Clean",
+      "titleZh": "多格式文件清洗 & 账单/日志对账",
+      "titleEn": "Multi-Format File Cleaning & Reconciliation",
+      "summaryZh": "批量解析 CSV/JSON/日志/报表，自动去重、统一字段口径、标出异常差异并生成可复现脚本。",
+      "summaryEn": "Parse CSV/JSON/logs in batch, deduplicate and normalize schemas, flag discrepancies, and emit deterministic scripts.",
+      "hasHumanGate": false,
+      "isolationMode": "standard",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@linxin666/dsh-client-ui-task-board"
+      ],
+      "allowedSkills": [
+        "python-shell",
+        "data-autocleaning",
+        "postgresql-development"
+      ],
+      "rolesCount": 3,
+      "files": {
+        "yaml": "templates/data-reconciliation-clean/data-reconciliation-clean.scenario.yaml",
+        "md": "templates/data-reconciliation-clean/data-reconciliation-clean.scenario.md",
+        "json": "templates/data-reconciliation-clean/data-reconciliation-clean.scenario.json"
+      },
+      "sha256": {
+        "yaml": "547a63dc9c90455c080df42bae86744b8bb3740fb3525d1f15d8f7e5b772c850",
+        "md": "eabf0507815657100f09cb539b92109e15f0a2824f89eb70bf4e7f5382aba25a",
+        "json": "f1922a53128e48ff12a9973c322adf2cacacdb246d784934ad4c86a82bfac04e"
+      }
+    },
+    {
+      "id": "ecosystem-competitor-research",
+      "name": "ecosystem-competitor-research",
+      "category": "research",
+      "badgeZh": "生态调研",
+      "badgeEn": "Research",
+      "titleZh": "竞品与开源生态深度调研",
+      "titleEn": "Competitor & Ecosystem Deep Research",
+      "summaryZh": "多路并行调研目标产品交互、插件市场、扩展架构与用户痛点，沉淀可落地的产品对比矩阵。",
+      "summaryEn": "Run parallel product UX and technical plugin architecture research to produce an actionable comparison matrix and roadmap.",
+      "hasHumanGate": false,
+      "isolationMode": "standard",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-browser-use-bundle",
+        "dsh-deja"
+      ],
+      "allowedSkills": [
+        "harness-workflow",
+        "programming-paradigms"
+      ],
+      "rolesCount": 3,
+      "files": {
+        "yaml": "templates/ecosystem-competitor-research/ecosystem-competitor-research.scenario.yaml",
+        "md": "templates/ecosystem-competitor-research/ecosystem-competitor-research.scenario.md",
+        "json": "templates/ecosystem-competitor-research/ecosystem-competitor-research.scenario.json"
+      },
+      "sha256": {
+        "yaml": "8cc2bd583fb2fa93ebf069036822a03d5517683c4851cf0e1e1160155022208c",
+        "md": "f8192267769189e3e15115dfb44109f21a84125d22dcf10620ef53712e912d32",
+        "json": "0e51ff0d415651460e79d2e63958bac718d6b46b0685b7efbd750cd6b6b9cec3"
+      }
+    },
+    {
+      "id": "finops-cost-governance",
+      "name": "finops-cost-governance",
+      "category": "finops",
+      "badgeZh": "FinOps 闭环",
+      "badgeEn": "FinOps Loop",
+      "titleZh": "FinOps 多云成本归因与协作闭环",
+      "titleEn": "FinOps Multi-Cloud Cost Attribution & Agent Loop",
+      "summaryZh": "核心围绕 1) MCP 服务（OpenCost / Beakro obsyAgentTeams）、2) 本地 CLI 工具调用（vault / aws / kubectl / owl）、3) ACP 多 Agent 协同（可选接入 Slack #finops Thread 审批）。",
+      "summaryEn": "Built on three core pillars: 1) MCP services (OpenCost / Beakro obsyAgentTeams), 2) local CLI tools (vault / aws / kubectl / owl), and 3) ACP multi-agent calls, with Slack #finops channels optional.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connectors",
+        "@ai-workspace-lab/dsh-subagent-antigravity",
+        "@deepseek-ai/dsh-subagent-claude-code",
+        "@ai-workspace-lab/dsh-connector-owl",
+        "@ai-workspace-lab/dsh-connector-otel-prom",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "aws-billing-and-cost-management",
+        "capacity-cost-and-resource-lifecycle",
+        "owl-diagnostics",
+        "secrets-identity-and-access-governance"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/finops-cost-governance/finops-cost-governance.scenario.yaml",
+        "md": "templates/finops-cost-governance/finops-cost-governance.scenario.md",
+        "json": "templates/finops-cost-governance/finops-cost-governance.scenario.json"
+      },
+      "sha256": {
+        "yaml": "36d6a1b20b44a691be69af896880385142e088e8e46db6b4efbb64bae0cc55d1",
+        "md": "bf7c5ae0f2c2d2d9195a94e44050e079ca978d64d18f944d7f787b02a7a53af7",
+        "json": "63ad7f58ecdeb152e9fac87c214418ebffc20ce371e3f5bffaf62891c1b61b2c"
+      }
+    },
+    {
+      "id": "indie-content-factory",
+      "name": "indie-content-factory",
+      "category": "content",
+      "badgeZh": "内容工厂",
+      "badgeEn": "Content Factory",
+      "titleZh": "技术内容多端创作工厂",
+      "titleEn": "Multi-Channel Tech Content Factory",
+      "summaryZh": "从真实工程排查日志与截图提炼素材，并行产出深度长文、小红书图文文案与可复现 C+V 提示词。",
+      "summaryEn": "Distill real debugging logs and screenshots into long-form technical articles, social carousel copy, and reproducible prompts.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "dsh-deja",
+        "@ai-workspace-lab/dsh-workbench-analytics"
+      ],
+      "allowedSkills": [
+        "wechat-topic-outline-planner",
+        "wechat-draft-writer",
+        "xhs-tech-cover-design"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/indie-content-factory/indie-content-factory.scenario.yaml",
+        "md": "templates/indie-content-factory/indie-content-factory.scenario.md",
+        "json": "templates/indie-content-factory/indie-content-factory.scenario.json"
+      },
+      "sha256": {
+        "yaml": "a9a882d2a1c5d63654eece08e17fc1862f7f5d5e7e378cb5ebf3cd144286ca45",
+        "md": "9fa3e88556b1b6e91f953395ea77b2cabd5dd6f726d8b5afcc3f01d01cd342c0",
+        "json": "24f30e67759d9d7915508d3703995e4006c232eb7404603c5d5de2aa08726372"
+      }
+    },
+    {
+      "id": "multi-platform-release-loop",
+      "name": "multi-platform-release-loop",
+      "category": "engineering",
+      "badgeZh": "五端发版",
+      "badgeEn": "5-Platform Release",
+      "titleZh": "五端协同构建 & 合规发版闭环",
+      "titleEn": "5-Platform Build, Test & Release Loop",
+      "summaryZh": "基于 Fastforge 与 AgentTeams 协同调度本地 Mac 与远程 Linux/Win 节点，完成五端打包、全量回归测试、三端商店合规审查与 Distribution 目录对账。",
+      "summaryEn": "Coordinate local Mac and remote Linux/Windows nodes via Fastforge & AgentTeams for 5-platform packaging, full regression tests, 3-store compliance audits, and Distribution catalog sync.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-release-orchestrator",
+        "@ai-workspace-lab/dsh-release-agent-loop",
+        "@ai-workspace-lab/dsh-subagent-acp",
+        "@ai-workspace-lab/dsh-connectors",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "release-orchestrator",
+        "app-store-release-playbook",
+        "ci-cd-workflow-spec",
+        "multi-environment-delivery-and-release"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/multi-platform-release-loop/multi-platform-release-loop.scenario.yaml",
+        "md": "templates/multi-platform-release-loop/multi-platform-release-loop.scenario.md",
+        "json": "templates/multi-platform-release-loop/multi-platform-release-loop.scenario.json"
+      },
+      "sha256": {
+        "yaml": "e1ddd4e5ffcfaaa6e259181f3088d6e3800255b5c305963f4d57c9211f39c192",
+        "md": "c02d23191583d0c8175155192c1136604eb5d02eb245d5b3e736f8542e12934e",
+        "json": "2d1c2164582dec4e9b1cc2becb5c73bc689c21004767ae09f11b92fdd99b8b59"
+      }
+    },
+    {
+      "id": "multi-repo-pr-review",
+      "name": "multi-repo-pr-review",
+      "category": "engineering",
+      "badgeZh": "多仓评审",
+      "badgeEn": "Multi-Repo PR",
+      "titleZh": "多仓 PR 联合评审 & 安全门禁",
+      "titleEn": "Multi-Repo PR Review & Security Gate",
+      "summaryZh": "并行评审关联仓库代码变更、依赖契约与安全红线，输出分级风险单并在合并前触发人工确认。",
+      "summaryEn": "Review cross-repo diffs, contract alignment, and security baselines in parallel, producing severity-ranked findings before merge approval.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connectors",
+        "dsh-deja"
+      ],
+      "allowedSkills": [
+        "project-development-standard",
+        "ai-agent-collaboration-standard",
+        "issue-pr-traceability-standard"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/multi-repo-pr-review/multi-repo-pr-review.scenario.yaml",
+        "md": "templates/multi-repo-pr-review/multi-repo-pr-review.scenario.md",
+        "json": "templates/multi-repo-pr-review/multi-repo-pr-review.scenario.json"
+      },
+      "sha256": {
+        "yaml": "6923ccf7e2488c9617c210594e274fec99edcf39529ecd335b152854f4f02f71",
+        "md": "43c89f871c4e58eab1c95943bc050d4e08c5ded32ccf0917b0e058a02d8b1bb0",
+        "json": "17e740919ebb5ea1e10a1ae90d4121dbbab7d6803aa127da72002469eebe56e7"
+      }
+    },
+    {
+      "id": "pg-dba-audit-optimization",
+      "name": "pg-dba-audit-optimization",
+      "category": "data",
+      "badgeZh": "PG DBA",
+      "badgeEn": "PG DBA",
+      "titleZh": "开源 PG DBA 工具矩阵审计与优化",
+      "titleEn": "Open-Source PG DBA Audit & Optimization",
+      "summaryZh": "面向标准 PostgreSQL（17/18/19，零 Supabase Cloud 锁定）的 4-Bot 只读诊断与优化闭环，联动 postgres-mcp（受限只读）、pg_stat_statements、pg_activity、PgHero、pgBadger、PEV2 与 Squawk/SQLFluff，覆盖锁等待止血、索引膨胀、外键缺索引与迁移防回归。",
+      "summaryEn": "Vendor-neutral 4-bot read-only audit & optimization loop for standard PostgreSQL (17/18/19, zero Supabase Cloud lock-in), pairing restricted postgres-mcp, pg_stat_statements, pg_activity, PgHero, pgBadger, PEV2, and Squawk/SQLFluff for locks, bloat, missing FK indexes, and migration safety.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connectors",
+        "dsh-deja",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "postgresql-development",
+        "system-db-three-role-security",
+        "observability-slo-and-alerting",
+        "backup-disaster-recovery-and-data-migration"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/pg-dba-audit-optimization/pg-dba-audit-optimization.scenario.yaml",
+        "md": "templates/pg-dba-audit-optimization/pg-dba-audit-optimization.scenario.md",
+        "json": "templates/pg-dba-audit-optimization/pg-dba-audit-optimization.scenario.json"
+      },
+      "sha256": {
+        "yaml": "2e06f84867b8a58193e197875c79cce028e147cdefb0ef4e8584af474537e7c2",
+        "md": "1319711fa74007f6624bbb4e27d683ab0e18d1861fc4056d2440875628d4b96c",
+        "json": "dc20fb38d6335e487bc9049f46deb6875de69151c48d4192a084e36e9937b668"
+      }
+    },
+    {
+      "id": "sre-closed-loop",
+      "name": "sre-closed-loop",
+      "category": "sre",
+      "badgeZh": "4-Bot 闭环",
+      "badgeEn": "4-Bot Loop",
+      "titleZh": "观测驱动 SRE 自动闭环",
+      "titleEn": "Observability-Driven SRE Closed-Loop",
+      "summaryZh": "联动观测云 Owl、OTel/Prometheus 与工作台分析，自动完成异常采集、根因归因、最小补丁修复与人工放行回归。",
+      "summaryEn": "Coordinate Owl, OTel/Prometheus, and analytics to triage anomalies, isolate root cause, craft minimal PRs, and gate production rollout.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-sre-agent-loop",
+        "@ai-workspace-lab/dsh-workbench-analytics",
+        "@ai-workspace-lab/dsh-connector-owl",
+        "@ai-workspace-lab/dsh-connector-otel-prom"
+      ],
+      "allowedSkills": [
+        "owl-diagnostics",
+        "observability-slo-and-alerting",
+        "incident-response-and-change-management",
+        "harness-workflow"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/sre-closed-loop/sre-closed-loop.scenario.yaml",
+        "md": "templates/sre-closed-loop/sre-closed-loop.scenario.md",
+        "json": "templates/sre-closed-loop/sre-closed-loop.scenario.json"
+      },
+      "sha256": {
+        "yaml": "209233255314cf6bc689e056373cb7ac9bc663cdda3c5d57f8b4cb34dc892f3c",
+        "md": "17fafd126950df0f454945f5b8ef85320348711f709914ddb6b453fde572cdd2",
+        "json": "05c4f6adc9e04a5cf7e9ece98d1edd8f6b8674a426222cdcca3c81a28205fc91"
+      }
+    },
+    {
+      "id": "static-analysis-arch-governance",
+      "name": "static-analysis-arch-governance",
+      "category": "engineering",
+      "badgeZh": "静态治理",
+      "badgeEn": "Static Arch",
+      "titleZh": "静态分析、代码质量与架构约束治理闭环",
+      "titleEn": "Static Analysis, Code Quality & Architecture Governance Loop",
+      "summaryZh": "基于纯开源 CLI 工具栈按「PR 质量门禁 / 架构约束棘轮 / 周度清理巡检」三层职责矩阵执行 4-Bot 静态治理，覆盖死代码清理、依赖边界、高危 SQL/GitOps、Ansible/IaC（ansible-lint / tflint / Checkov / Trivy）与跨仓目录布局契约（ls-lint / Conftest）及 90 天重构热点排序。",
+      "summaryEn": "Run a pure open-source CLI 4-bot governance loop across PR quality gates, architecture boundary ratchets, and weekly tech-debt audits covering dead code, dependency boundaries, risky SQL/GitOps, Ansible/IaC (ansible-lint / tflint / Checkov / Trivy), cross-repo directory-layout contracts (ls-lint / Conftest), and 90-day churn hotspots.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connectors",
+        "dsh-deja",
+        "dsh-slack"
+      ],
+      "allowedSkills": [
+        "ci-cd-workflow-spec",
+        "project-development-standard",
+        "programming-paradigms",
+        "github-actions",
+        "postgresql-development",
+        "gitops-canonical-resource-delivery",
+        "ansible-playbook",
+        "config-as-code-spec",
+        "iac-hcl",
+        "infrastructure-as-code-spec",
+        "execution-ownership-migration"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/static-analysis-arch-governance/static-analysis-arch-governance.scenario.yaml",
+        "md": "templates/static-analysis-arch-governance/static-analysis-arch-governance.scenario.md",
+        "json": "templates/static-analysis-arch-governance/static-analysis-arch-governance.scenario.json"
+      },
+      "sha256": {
+        "yaml": "49d81669679d97b6a2762dc28cda26b92c0c91af9e5a0ab607b54a5ffc0f33cb",
+        "md": "7d6120c6188f95c818797655a1249fa12eda6511e50814f43f9c97b160e4d652",
+        "json": "decc5654a92f94a11acbe88e02820879562e03545df29c0ad67d55e8164bb512"
+      }
+    },
+    {
+      "id": "web-growth-seo-ads-loop",
+      "name": "web-growth-seo-ads-loop",
+      "category": "growth",
+      "badgeZh": "增长闭环",
+      "badgeEn": "Growth Loop",
+      "titleZh": "官网增长、SEO/GEO 与投放交付闭环",
+      "titleEn": "Web Growth, SEO/GEO & Ad-Ready Delivery Loop",
+      "summaryZh": "将多域 SEO/AEO/GEO 与 AI 爬虫治理、向导式官网改版、多平台广告合规与转化归因、以及 GitOps 金丝雀发版串联为可复用的 4-Bot 增长工程闭环。",
+      "summaryEn": "Reusable 4-bot growth engineering loop combining multi-domain SEO/AEO/GEO & AI bot governance, guided website redesign, multi-platform ad compliance & attribution, and GitOps Canary delivery.",
+      "hasHumanGate": true,
+      "isolationMode": "isolated",
+      "credentialsPolicy": "layered-ro",
+      "plugins": [
+        "@nanmicoder/dsh-agent-teams",
+        "@ai-workspace-lab/dsh-connectors",
+        "@ai-workspace-lab/dsh-browser-use-bundle",
+        "chrome-devtools-mcp",
+        "modern-web-guidance-plugin",
+        "dsh-deja",
+        "dsh-slack",
+        "@ai-workspace-lab/dsh-subagent-antigravity",
+        "whywontai",
+        "adspirer-analytics",
+        "semrush"
+      ],
+      "allowedSkills": [
+        "modern-web-guidance",
+        "store-and-startup-homepage-spec",
+        "gitops-canonical-resource-delivery",
+        "network-dns-tls-edge-management",
+        "multi-domain-seo-geo-ai-bot-governance",
+        "paid-ads-platform-onboarding",
+        "geo-seo-audit"
+      ],
+      "rolesCount": 4,
+      "files": {
+        "yaml": "templates/web-growth-seo-ads-loop/web-growth-seo-ads-loop.scenario.yaml",
+        "md": "templates/web-growth-seo-ads-loop/web-growth-seo-ads-loop.scenario.md",
+        "json": "templates/web-growth-seo-ads-loop/web-growth-seo-ads-loop.scenario.json"
+      },
+      "sha256": {
+        "yaml": "36b6be6a119a1965263cb3bffad951498f4f42d16406f93904d35d009573b3e5",
+        "md": "438cc8dc4ae65185dcc63a5587d42fa776670d214f60a19013f021e0a344cb61",
+        "json": "cd9c21304aae91933185163b13517e4542f3529c1931c0c7fab7e8139f7c7abe"
+      }
+    }
+  ]
+}

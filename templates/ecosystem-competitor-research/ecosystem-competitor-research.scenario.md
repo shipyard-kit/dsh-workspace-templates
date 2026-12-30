@@ -1,0 +1,121 @@
+---
+schemaVersion: 1
+id: ecosystem-competitor-research
+name: ecosystem-competitor-research
+category: research
+badgeZh: 生态调研
+badgeEn: Research
+titleZh: 竞品与开源生态深度调研
+titleEn: Competitor & Ecosystem Deep Research
+summaryZh: 多路并行调研目标产品交互、插件市场、扩展架构与用户痛点，沉淀可落地的产品对比矩阵。
+summaryEn: Run parallel product UX and technical plugin architecture research to produce an actionable comparison matrix and roadmap.
+deliverableZh: 多维对标矩阵 + 架构优缺点拆解 + 分阶段落地路线图
+deliverableEn: Comparison Matrix + Architecture Breakdown + Phased Adoption Roadmap
+hasHumanGate: false
+workspaceTemplate:
+  isolationMode: standard
+  isolationOptions:
+    credentialsPolicy: layered-ro
+  experienceMode: standard
+  keepAlive: false
+  plugins:
+    - "@nanmicoder/dsh-agent-teams"
+    - "@ai-workspace-lab/dsh-browser-use-bundle"
+    - dsh-deja
+  allowedSkills:
+    - harness-workflow
+    - programming-paradigms
+  allowedGroups:
+    - builtin:core
+    - builtin:filesystem
+    - builtin:shell
+    - builtin:subagent
+    - builtin:skills
+    - plugin:dsh-isolated-workspaces
+    - plugin:dsh-ledger-memory
+  allowedLocalTools: []
+  models:
+    allowed: []
+    defaultModel: null
+roles:
+  - id: scout-product
+    labelZh: Scout-Product (产品体验)
+    labelEn: Scout-Product (UX)
+  - id: scout-tech
+    labelZh: Scout-Tech (技术与插件)
+    labelEn: Scout-Tech (Architecture)
+  - id: synthesizer
+    labelZh: Synthesizer (矩阵综合)
+    labelEn: Synthesizer (Synthesis)
+workspaces:
+  - id: docs
+    labelZh: 调研与架构文档仓
+    labelEn: Architecture Docs
+    pathHint: docs
+    role: primary
+  - id: xworkmate-app
+    labelZh: XWorkmate 参考仓
+    labelEn: XWorkmate Repo
+    pathHint: xworkmate-app
+    role: reference
+secretRefs: []
+promptZh: |-
+  请启动「竞品与开源生态深度调研」AgentTeams 团队：
+  1. Scout-Product：调研目标竞品的首屏引导、场景模板广场、移动端协同体验与用户高频吐槽点；
+  2. Scout-Tech：拆解其插件开放性（Skill/MCP/市场安装/配置扩展）与可复用交互模式；
+  3. Synthesizer：结合当前仓库现有插槽与能力边界，输出《对标矩阵 + 最小插件化改造路线图》。
+promptEn: |-
+  Launch the "Competitor & Ecosystem Deep Research" AgentTeams workflow:
+  1. Scout-Product: analyze onboarding flows, scenario plazas, mobile companion UX, and user pain points;
+  2. Scout-Tech: dissect plugin openness (Skills, MCP, marketplace installs, JSON extensibility);
+  3. Synthesizer: map findings onto current repository extension slots and produce a phased adoption roadmap.
+---
+
+# 竞品与开源生态深度调研 (Competitor & Ecosystem Deep Research)
+
+## 场景说明 / Summary
+
+多路并行调研目标产品交互、插件市场、扩展架构与用户痛点，沉淀可落地的产品对比矩阵。
+
+Run parallel product UX and technical plugin architecture research to produce an actionable comparison matrix and roadmap.
+
+## 角色分工 / Roles
+
+- `scout-product`: Scout-Product (产品体验) / Scout-Product (UX)
+- `scout-tech`: Scout-Tech (技术与插件) / Scout-Tech (Architecture)
+- `synthesizer`: Synthesizer (矩阵综合) / Synthesizer (Synthesis)
+
+## 依赖插件 / Plugins
+
+- `@nanmicoder/dsh-agent-teams`
+- `@ai-workspace-lab/dsh-browser-use-bundle`
+- `dsh-deja`
+
+## 依赖技能 / Skills
+
+- `harness-workflow`
+- `programming-paradigms`
+
+## 交付物 / Deliverable
+
+多维对标矩阵 + 架构优缺点拆解 + 分阶段落地路线图
+
+Comparison Matrix + Architecture Breakdown + Phased Adoption Roadmap
+
+## Prompt (ZH)
+
+```text
+请启动「竞品与开源生态深度调研」AgentTeams 团队：
+1. Scout-Product：调研目标竞品的首屏引导、场景模板广场、移动端协同体验与用户高频吐槽点；
+2. Scout-Tech：拆解其插件开放性（Skill/MCP/市场安装/配置扩展）与可复用交互模式；
+3. Synthesizer：结合当前仓库现有插槽与能力边界，输出《对标矩阵 + 最小插件化改造路线图》。
+```
+
+## Prompt (EN)
+
+```text
+Launch the "Competitor & Ecosystem Deep Research" AgentTeams workflow:
+1. Scout-Product: analyze onboarding flows, scenario plazas, mobile companion UX, and user pain points;
+2. Scout-Tech: dissect plugin openness (Skills, MCP, marketplace installs, JSON extensibility);
+3. Synthesizer: map findings onto current repository extension slots and produce a phased adoption roadmap.
+```
